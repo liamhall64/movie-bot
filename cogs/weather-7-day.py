@@ -46,8 +46,8 @@ class Weather(commands.Cog):
         await interaction.response.send_message(embed=embed)
 
     # Fetch weather data from Open-Meteo API
-    async def get_weather(self, lat, lon):
-        url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto"
+    async def get_weather(self, lat, long):
+        url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={long}&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto"
         async with aiohttp.ClientSession() as session:
             async with session.get(url) as resp:
                 data = await resp.json()
